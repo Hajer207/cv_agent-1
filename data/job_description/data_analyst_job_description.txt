@@ -1,0 +1,33 @@
+Job Title: Data Analyst
+Company: Riyadh Digital Solutions
+Location: Riyadh, Saudi Arabia
+Employment Type: Full-Time
+
+Job Summary:
+We are looking for a Data Analyst to collect, clean, analyze, and visualize data to support business decisions. The Data Analyst will work with business teams to understand reporting needs, build dashboards, and provide actionable insights.
+
+Key Responsibilities:
+- Collect, clean, and validate data from multiple sources.
+- Write SQL queries to extract, transform, and analyze datasets.
+- Build dashboards and reports using Power BI or Tableau.
+- Analyze trends, patterns, and business performance indicators.
+- Prepare clear reports and presentations for stakeholders.
+- Support data quality checks and data documentation.
+- Collaborate with business, operations, and technical teams.
+
+Required Qualifications:
+- Bachelor's degree in Computer Science, Information Systems, Data Science, Statistics, or a related field.
+- Strong knowledge of SQL and Excel.
+- Experience with Power BI, Tableau, or similar visualization tools.
+- Basic knowledge of Python for data analysis is preferred.
+- Understanding of data cleaning, data validation, and reporting.
+- Strong analytical thinking and problem-solving skills.
+- Good communication skills and ability to explain insights clearly.
+
+Preferred Skills:
+- Experience with data governance or data quality concepts.
+- Familiarity with statistical analysis and KPI reporting.
+- Knowledge of databases and data warehousing concepts.
+
+HR Screening Notes:
+The strongest candidate should demonstrate practical experience in SQL, dashboards, reporting, data cleaning, and business insights. Candidates with Power BI, Python, and data quality experience should be prioritized.
