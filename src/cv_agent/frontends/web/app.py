@@ -862,8 +862,7 @@ def hr_portal():
             st.subheader("💬 HR Intelligence Chat")
 
             with st.container(border=True):
-                st.write(f"**Moeen HR:** {result['best_reason']}")
-                hr_message = st.text_input("Ask about candidates...", key="hr_chat")
+                hr_message = st.text_input("Ask about candidates or the selected job offer...", key="hr_chat")
 
                 if st.button("Send HR Message", key="hr_chat_btn"):
                     if hr_message:
@@ -872,9 +871,20 @@ def hr_portal():
                         if ask_ai is not None:
                             hr_context = result.get("best_reason", "")
                             leaderboard_context = result.get("leaderboard", pd.DataFrame()).to_string(index=False)
-                            retrieved_context = ""
+                            job_offer_map = {
+                                "Accountant": "accountant.txt",
+                                "HR": "hr.txt",
+                                "Information Technology": "information_technology.txt",
+                                "Teacher": "teacher.txt",
+                                "Data Analysis": "data_analyst.txt",
+                            }
 
-                            if retrieve_job_context is not None:
+                            selected_offer_name = job_offer_map.get(hr_target_role, "data_analyst.txt")
+                            selected_offer_path = ROOT_DIR / "data" / "job_offers" / selected_offer_name
+
+                            if selected_offer_path.exists():
+                                retrieved_context = selected_offer_path.read_text(encoding="utf-8")
+                            elif retrieve_job_context is not None:
                                 retrieved_context = retrieve_job_context(hr_message)
                             else:
                                 retrieved_context = st.session_state.get("hr_job_requirements", "")[:2500]
@@ -882,10 +892,11 @@ def hr_portal():
                             bot_reply = ask_ai(f"""
 You are Moeen HR, an AI recruiting assistant with lightweight RAG.
 
-Use the retrieved real job description context together with the candidate ranking result to answer the HR question.
-Do not invent requirements that are not mentioned in the job description or the candidate results.
+Use the selected job offer context together with the candidate ranking result to answer the HR question.
+Answer ONLY based on the selected job offer and candidate analysis results.
+Do not invent requirements that are not mentioned in the selected job offer or the candidate results.
 
-Retrieved Real Job Description Context:
+Selected Job Offer Context:
 {retrieved_context}
 
 Candidate Leaderboard:
