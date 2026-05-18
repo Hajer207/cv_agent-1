@@ -764,7 +764,7 @@ def hr_portal():
 
             hr_jd_source = st.radio(
                 "Job Requirements Source",
-                ["Use ready template", "Use real Data Analyst job description (RAG)", "Write custom requirements"],
+                ["Use ready template", "Write custom requirements"],
                 horizontal=False,
                 key="hr_jd_source"
             )
@@ -775,14 +775,6 @@ def hr_portal():
                     value=get_job_description_template(hr_target_role),
                     height=130
                 )
-            elif hr_jd_source == "Use real Data Analyst job description (RAG)":
-                real_jd = load_job_description() if load_job_description is not None else ""
-                job_requirements = st.text_area(
-                    "Real Job Description used for RAG",
-                    value=real_jd,
-                    height=180
-                )
-                st.caption("This text is loaded from data/job_description/data_analyst_job_description.txt")
             else:
                 job_requirements = st.text_area(
                     "Job Requirements",
